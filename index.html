@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Palette Picker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="wrap">
+    <header class="header">
+      <h1>Color Palette Picker</h1>
+      <p>Click a color to see and hear its name.</p>
+    </header>
+
+    <section class="panel" aria-live="polite">
+      <div class="preview" id="preview"></div>
+
+      <div class="info">
+        <div class="row">
+          <span class="label">Name</span>
+          <span class="value" id="name">—</span>
+        </div>
+
+        <div class="row">
+          <span class="label">HEX</span>
+          <span class="value mono" id="hex">—</span>
+          <button class="btn" id="copyHex" disabled>Copy</button>
+        </div>
+
+        <div class="row">
+          <span class="label">RGB</span>
+          <span class="value mono" id="rgb">—</span>
+        </div>
+
+        <!-- 🔊 NEW -->
+        <div class="row">
+          <span class="label">Voice</span>
+          <label style="display:flex;gap:8px;align-items:center">
+            <input type="checkbox" id="voiceOn" checked />
+            Speak
+          </label>
+          <select id="voiceLang" class="btn">
+            <option value="en-US">English</option>
+            <option value="id-ID">Bahasa</option>
+          </select>
+        </div>
+
+        <div class="toast" id="toast"></div>
+      </div>
+    </section>
+
+    <section class="grid" id="grid"></section>
+
+    <img id="srcImg" style="display:none" />
+
+    <footer class="footer">
+      <small>Static app – GitHub Pages ready</small>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
